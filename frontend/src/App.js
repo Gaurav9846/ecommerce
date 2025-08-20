@@ -630,11 +630,11 @@ const HomePage = () => {
           </SelectContent>
         </Select>
         
-        {(selectedCategory || searchQuery) && (
+        {(selectedCategory !== 'all' || searchQuery) && (
           <Button
             variant="ghost"
             onClick={() => {
-              setSelectedCategory('');
+              setSelectedCategory('all');
               setSearchQuery('');
             }}
           >
