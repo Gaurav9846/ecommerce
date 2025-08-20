@@ -91,7 +91,11 @@ const CartProvider = ({ children }) => {
       const response = await axios.get(`${API}/cart`);
       setCartItems(response.data.items || []);
     } catch (error) {
-      console.error('Error fetching cart:', error);
+      // Handle 403 (unauthorized) gracefully - user not logged in
+      if (error.response?.status !== 403) {
+        console.error('Error fetching cart:', error);
+      }
+      setCartItems([]);
     }
   };
 
