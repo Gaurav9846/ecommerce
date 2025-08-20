@@ -558,8 +558,11 @@ const HomePage = () => {
   useEffect(() => {
     fetchProducts();
     fetchCategories();
-    fetchCart();
-  }, []);
+    // Only fetch cart if user is logged in
+    if (user) {
+      fetchCart();
+    }
+  }, [user]);
 
   const fetchProducts = async () => {
     try {
