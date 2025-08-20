@@ -554,6 +554,7 @@ const HomePage = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const { fetchCart } = useCart();
+  const { user } = useAuth();
 
   useEffect(() => {
     fetchProducts();
