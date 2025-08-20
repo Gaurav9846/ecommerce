@@ -181,7 +181,6 @@ const useCart = () => useContext(CartContext);
 const Header = () => {
   const { user, logout } = useAuth();
   const { cartItems, setCartOpen } = useCart();
-  const [searchQuery, setSearchQuery] = useState('');
 
   const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
 
@@ -196,22 +195,8 @@ const Header = () => {
             </span>
           </a>
         </div>
-        
-        <div className="flex flex-1 items-center space-x-4">
-          <div className="w-full max-w-sm">
-            <div className="relative">
-              <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Search products..."
-                className="pl-8"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-            </div>
-          </div>
-        </div>
 
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-4 ml-auto">
           <Button
             variant="ghost"
             size="sm"
