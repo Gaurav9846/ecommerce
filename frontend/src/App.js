@@ -565,7 +565,7 @@ const HomePage = () => {
     try {
       setLoading(true);
       const params = new URLSearchParams();
-      if (selectedCategory) params.append('category', selectedCategory);
+      if (selectedCategory && selectedCategory !== 'all') params.append('category', selectedCategory);
       if (searchQuery) params.append('search', searchQuery);
       
       const response = await axios.get(`${API}/products?${params}`);
